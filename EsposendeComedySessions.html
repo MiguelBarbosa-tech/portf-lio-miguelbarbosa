@@ -40,7 +40,8 @@
         .hero-banner {
             position: relative;
             width: 100%;
-            height: 65vh; 
+            min-height: 420px;
+            height: 65vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -54,8 +55,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 1; 
-            opacity: 0.35; 
+            z-index: 1;
+            opacity: 0.35;
         }
 
         .hero-banner::after {
@@ -66,7 +67,7 @@
             width: 100%;
             height: 100%;
             background: linear-gradient(to bottom, rgba(11, 11, 11, 0) 40%, rgba(11, 11, 11, 1) 100%);
-            z-index: 2; 
+            z-index: 2;
         }
 
         .hero-content {
@@ -75,8 +76,8 @@
         }
 
         .back-link {
-            color: #cccccc; 
-            text-decoration: none; 
+            color: #cccccc;
+            text-decoration: none;
             font-size: 0.9rem;
             transition: color 0.3s;
         }
@@ -86,19 +87,20 @@
         }
 
         .project-header span {
-            color: #ffdd00; 
-            font-size: 0.95rem; 
-            text-transform: uppercase; 
+            color: #ffdd00;
+            font-size: 0.95rem;
+            text-transform: uppercase;
             letter-spacing: 1px;
             font-weight: 700;
         }
 
         .project-header h1 {
-            font-size: 4.5rem; 
-            margin-top: 10px; 
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-top: 10px;
             font-weight: 700;
             letter-spacing: -1px;
             color: #ffffff;
+            line-height: 1.05;
         }
 
         /* ==========================================
@@ -114,7 +116,6 @@
             grid-template-columns: 1.2fr 1fr;
             gap: 60px;
             width: 100%;
-            max-width: none;
             margin-bottom: 80px;
             align-items: start;
         }
@@ -167,13 +168,13 @@
         }
 
         .about-text h2 {
-            font-size: 1.6rem; 
+            font-size: 1.6rem;
             margin-bottom: 15px;
             font-weight: 600;
         }
 
         .about-text p {
-            color: #aaaaaa; 
+            color: #aaaaaa;
             line-height: 1.6;
             font-size: 1.05rem;
         }
@@ -188,7 +189,7 @@
             padding-bottom: 10px;
             text-align: center;
         }
-        
+
         /* ==========================================
            4. GRELHAS DE MULTIMÉDIA (VÍDEOS E FOTOS)
            ========================================== */
@@ -205,10 +206,10 @@
             max-width: 380px;
             aspect-ratio: 9 / 16;
             object-fit: cover;
-            background-color: transparent;
+            background-color: #111111;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             transition: border-color 0.3s ease;
         }
 
@@ -216,9 +217,24 @@
             border-color: #ffdd00;
         }
 
+        /* Evita cortes, esticamento e bordas em ecrã inteiro (PC e telemóvel) */
+        .reel-video:fullscreen,
+        .reel-video:-webkit-full-screen {
+            width: 100vw;
+            height: 100vh;
+            max-width: 100vw;
+            max-height: 100vh;
+            aspect-ratio: auto;
+            object-fit: contain;
+            background-color: #000000;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
         .media-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
             margin-bottom: 60px;
             justify-content: center;
@@ -227,10 +243,10 @@
         .portfolio-img {
             width: 100%;
             height: 350px;
-            object-fit: cover;  
+            object-fit: cover;
             border-radius: 6px;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: transform 0.3s ease, border-color 0.3s ease; 
+            transition: transform 0.3s ease, border-color 0.3s ease;
             cursor: pointer;
         }
 
@@ -248,7 +264,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(0, 0, 0, 0.85);
+            background-color: rgba(0, 0, 0, 0.88);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -277,8 +293,8 @@
             max-height: 80vh;
             object-fit: contain;
             border-radius: 6px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
-            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .lightbox-btn {
@@ -337,7 +353,7 @@
            ========================================== */
         .next-project-footer-clean {
             width: 100%;
-            padding: 100px 0;
+            padding: 100px 20px;
             background-color: #0b0b0b;
             display: flex;
             justify-content: center;
@@ -365,7 +381,7 @@
         }
 
         .footer-title-clean {
-            color: #ffffff; /* Texto branco por defeito */
+            color: #ffffff;
             font-size: 2.8rem;
             font-weight: 700;
             letter-spacing: -1px;
@@ -375,7 +391,7 @@
         }
 
         .footer-title-clean.hovered {
-            color: #ffdd00; /* Fica amarelo apenas no hover da seta */
+            color: #ffdd00;
         }
 
         .arrow-circle-clean {
@@ -388,7 +404,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
             transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
         }
 
@@ -422,7 +438,7 @@
             align-items: center;
             text-decoration: none;
             font-size: 1.3rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
             z-index: 9999;
             opacity: 0;
             visibility: hidden;
@@ -443,59 +459,106 @@
         /* ==========================================
            8. RESPONSIVIDADE (TELEMÓVEIS E TABLETS)
            ========================================== */
-        @media (max-width: 768px) {
-            .hero-banner {
-                padding: 30px;
-                height: 50vh;
-            }
-            .project-header h1 {
-                font-size: 3rem;
-            }
-            .main-content {
-                padding: 20px 20px 60px 20px;
-            }
+        @media (max-width: 900px) {
             .about-section {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                gap: 32px;
+                margin-bottom: 56px;
             }
+
             .about-text {
-                text-align: left;
+                justify-self: start;
+                max-width: 100%;
             }
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner {
+                padding: 24px 20px;
+                min-height: 300px;
+                height: 45vh;
+            }
+
+            .main-content {
+                padding: 24px 20px 60px 20px;
+            }
+
             .project-meta {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+                width: 100%;
             }
-            .meta-item {
-                text-align: left;
-            }
+
             .meta-item:not(:first-child):before {
                 display: none;
             }
-            
-            /* Galeria em 2 colunas no telemóvel */
-            .media-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
+
+            .videos-side-by-side {
+                gap: 20px;
+                margin-bottom: 40px;
             }
+
+            .reel-video {
+                max-width: 100%;
+            }
+
+            .media-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                margin-bottom: 40px;
+            }
+
             .portfolio-img {
-                height: 180px; /* Altura ajustada para grelha de 2 colunas */
+                height: 180px;
+            }
+
+            .next-project-footer-clean {
+                padding: 64px 20px;
+                margin-top: 48px;
             }
 
             .footer-title-clean {
                 font-size: 2rem;
             }
+
             .back-to-top {
                 bottom: 20px;
                 right: 20px;
+                width: 44px;
+                height: 44px;
             }
-            .lightbox-prev {
-                left: 10px;
+
+            .lightbox-content {
+                max-width: 94vw;
+                max-height: 82vh;
             }
+
+            .lightbox-image {
+                max-width: 94vw;
+                max-height: 75vh;
+            }
+
+            .lightbox-prev,
             .lightbox-next {
-                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
             }
+
+            .lightbox-prev {
+                left: 8px;
+            }
+
+            .lightbox-next {
+                right: 8px;
+            }
+
             .lightbox-close {
                 top: 15px;
                 right: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -518,13 +581,13 @@
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
-        
+
         <!-- SECÇÃO SOBRE E METADADOS -->
         <section class="about-section">
             <div class="project-meta">
                 <div class="meta-item">
                     <span class="meta-label">Cliente</span>
-                    <span class="meta-value">Esposende Comedy Sessions </span>
+                    <span class="meta-value">Esposende Comedy Sessions</span>
                 </div>
                 <div class="meta-item">
                     <span class="meta-label">Áreas</span>
@@ -545,16 +608,16 @@
         <!-- Vídeos lado a lado -->
         <h3 class="section-title">Vídeo</h3>
         <section class="videos-side-by-side">
-            <video class="reel-video" autoplay muted loop playsinline controls>
+            <video class="reel-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="video geral.mp4" type="video/mp4">
             </video>
-            <video class="reel-video" autoplay muted loop playsinline controls>
+            <video class="reel-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="Hugo Soares.mp4" type="video/mp4">
             </video>
-            <video class="reel-video" autoplay muted loop playsinline controls>
+            <video class="reel-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="Rui-Lourenco.mp4" type="video/mp4">
             </video>
-             <video class="reel-video" autoplay muted loop playsinline controls>
+            <video class="reel-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="Nuno Lacerda.mp4" type="video/mp4">
             </video>
         </section>
@@ -583,9 +646,9 @@
             <img src="esposende comedy 19.jpg" alt="Foto 19" class="portfolio-img">
             <img src="esposende comedy 20.jpg" alt="Foto 20" class="portfolio-img">
             <img src="esposende comedy 21.jpg" alt="Foto 21" class="portfolio-img">
-        </section>        
+        </section>
     </main>
-    
+
     <!-- RODAPÉ DE TRANSIÇÃO (TEXTO EM CIMA, BOTÃO EMBAIXO) -->
     <footer class="next-project-footer-clean">
         <a href="momentos_Comedy.html" class="next-project-link-clean">
