@@ -604,13 +604,13 @@
         <!-- VÍDEOS -->
         <h3 class="section-title">Vídeos</h3>
         <section class="videos-grid">
-            <video class="portfolio-video" autoplay muted loop playsinline controls>
+            <video class="portfolio-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="video-inauguração.mp4" type="video/mp4">
             </video>
-            <video class="portfolio-video" autoplay muted loop playsinline controls>
+            <video class="portfolio-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="video-pão.mp4" type="video/mp4">
             </video>
-            <video class="portfolio-video" autoplay muted loop playsinline controls>
+            <video class="portfolio-video" autoplay muted loop playsinline controls preload="metadata">
                 <source src="video natal.mp4" type="video/mp4">
             </video>
         </section>
@@ -682,6 +682,7 @@
             }
         });
 
+        // Efeito hover direcionado para o título quando o rato passa na seta
         const arrowCircle = document.getElementById('arrowCircle');
         const footerTitle = document.getElementById('footerTitle');
 
@@ -693,6 +694,7 @@
             footerTitle.classList.remove('hovered');
         });
 
+        // Sistema de Lightbox
         const galleryImages = document.querySelectorAll('.gallery-img');
         const lightboxModal = document.getElementById('lightboxModal');
         const lightboxImage = document.getElementById('lightboxImage');
