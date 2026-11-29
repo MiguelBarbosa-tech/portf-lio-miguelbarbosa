@@ -8,7 +8,7 @@
         /* ==========================================
 1. RESET DE ESTILOS BASE
            ========================================== */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -109,7 +109,7 @@
 
         .about-section {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
             gap: 60px;
             width: 100%;
             max-width: none;
@@ -123,6 +123,7 @@
             gap: 40px;
             padding-top: 5px;
             width: fit-content;
+            min-width: 0;
         }
 
         .meta-item {
@@ -161,7 +162,10 @@
             justify-self: end;
             width: 100%;
             max-width: 550px;
+            min-width: 0;
             text-align: left;
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
 
         .about-text h2 {
@@ -448,6 +452,18 @@
         /* ==========================================
 8. RESPONSIVIDADE (TELEMÓVEIS E TABLETS)
            ========================================== */
+        @media (max-width: 900px) {
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .about-text {
+                justify-self: start;
+                max-width: 100%;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero-banner {
                 padding: 30px;
@@ -464,6 +480,8 @@
                 gap: 40px;
             }
             .about-text {
+                justify-self: start;
+                max-width: 100%;
                 text-align: left;
             }
             .project-meta {
@@ -553,7 +571,7 @@
         <h3 class="section-title">Animação 3D</h3>
         <section class="videos-side-by-side">
             <video class="reel-video" autoplay muted loop playsinline controls>
-                <source src="animação 3d esposende.mp4" type="video/mp4">
+                <source src="animação 3d esposende.mp4" type="video/mp4">
             </video>
         </section>
     </main>
