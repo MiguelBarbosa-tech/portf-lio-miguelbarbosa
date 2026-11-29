@@ -6,9 +6,9 @@
     <title>Esposende Comedy Sessions — Detalhes do Projeto</title>
     <style>
         /* ==========================================
-           1. RESET DE ESTILOS BASE
+1. RESET DE ESTILOS BASE
            ========================================== */
-        * {
+- {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -34,7 +34,7 @@
         }
 
         /* ==========================================
-           2. PAINEL SUPERIOR (HERO BANNER)
+2. PAINEL SUPERIOR (HERO BANNER)
            ========================================== */
         .hero-banner {
             position: relative;
@@ -81,14 +81,15 @@
         }
 
         .back-link:hover {
-            color: #ffffff;
+            color: #ffdd00;
         }
 
         .project-header span {
-            color: #aaaaaa; 
+            color: #ffdd00; 
             font-size: 0.95rem; 
             text-transform: uppercase; 
             letter-spacing: 1px;
+            font-weight: 700;
         }
 
         .project-header h1 {
@@ -99,7 +100,7 @@
         }
 
         /* ==========================================
-           3. CONTEÚDO PRINCIPAL E SECÇÃO "SOBRE"
+3. CONTEÚDO PRINCIPAL E SECÇÃO "SOBRE"
            ========================================== */
         .main-content {
             padding: 20px 60px 80px 60px;
@@ -187,7 +188,7 @@
         }
         
         /* ==========================================
-           4. GRELHAS DE MULTIMÉDIA (VÍDEOS E FOTOS)
+4. GRELHAS DE MULTIMÉDIA (VÍDEOS E FOTOS)
            ========================================== */
         .videos-side-by-side {
             display: flex;
@@ -206,6 +207,11 @@
             border: 1px solid #1a1a1a;
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: border-color 0.3s ease;
+        }
+
+        .reel-video:hover {
+            border-color: #ffdd00;
         }
 
         .media-grid {
@@ -222,17 +228,18 @@
             object-fit: cover;  
             border-radius: 6px;
             border: 1px solid #1a1a1a;
-            transition: transform 0.3s ease, opacity 0.3s ease; 
+            transition: transform 0.3s ease, border-color 0.3s ease, opacity 0.3s ease; 
             cursor: pointer;
         }
 
         .portfolio-img:hover {
             transform: scale(1.02);
+            border-color: #ffdd00;
             opacity: 0.9;
         }
 
         /* ==========================================
-           5. LIGHTBOX / PRÉ-VISUALIZAÇÃO DAS FOTOS
+5. LIGHTBOX / PRÉ-VISUALIZAÇÃO DAS FOTOS
            ========================================== */
         .lightbox-modal {
             position: fixed;
@@ -276,21 +283,21 @@
         /* Botões de Navegação (Setas) e Fechar */
         .lightbox-btn {
             position: absolute;
-            background-color: rgba(25, 25, 25, 0.7);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: #151515;
+            color: #ffdd00;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 1.5rem;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background-color 0.2s, transform 0.2s;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
             z-index: 10001;
             border-radius: 50%;
         }
 
         .lightbox-btn:hover {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: #ffdd00;
             color: #000000;
             transform: scale(1.08);
         }
@@ -327,7 +334,7 @@
         }
 
         /* ==========================================
-           6. RODAPÉ DE TRANSIÇÃO (PRÓXIMO PROJETO)
+6. RODAPÉ DE TRANSIÇÃO (PRÓXIMO PROJETO)
            ========================================== */
         .next-project-footer-clean {
             width: 100%;
@@ -368,36 +375,42 @@
             transition: color 0.3s ease;
         }
 
+        .footer-title-clean.hovered {
+            color: #ffdd00;
+        }
+
         .arrow-circle-clean {
             width: 50px;
             height: 50px;
-            background-color: #f9f9f9;
+            background-color: #151515;
+            color: #ffdd00;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, background-color 0.3s ease;
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
         }
 
         .arrow-icon-clean {
-            color: #000000;
             font-size: 1.3rem;
             font-weight: bold;
             line-height: 1;
         }
 
         .next-project-link-clean:hover .footer-title-clean {
-            color: #cccccc;
+            color: #ffdd00;
         }
 
         .arrow-circle-clean:hover {
             transform: scale(1.1);
-            background-color: #ffffff;
+            background-color: #ffdd00;
+            color: #000000;
         }
 
         /* ==========================================
-           7. BOTÃO FIXO "VOLTAR AO TOPO"
+7. BOTÃO FIXO "VOLTAR AO TOPO"
            ========================================== */
         .back-to-top {
             position: fixed;
@@ -405,9 +418,9 @@
             right: 30px;
             width: 45px;
             height: 45px;
-            background-color: #1a1a1a;
-            color: #ffffff;
-            border: 1px solid #333333;
+            background-color: #151515;
+            color: #ffdd00;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 50%;
             display: flex;
             justify-content: center;
@@ -427,13 +440,13 @@
         }
 
         .back-to-top:hover {
-            background-color: #ffffff;
+            background-color: #ffdd00;
             color: #000000;
             transform: translateY(-3px);
         }
 
         /* ==========================================
-           8. RESPONSIVIDADE (TELEMÓVEIS E TABLETS)
+8. RESPONSIVIDADE (TELEMÓVEIS E TABLETS)
            ========================================== */
         @media (max-width: 768px) {
             .hero-banner {
@@ -540,7 +553,7 @@
         <h3 class="section-title">Animação 3D</h3>
         <section class="videos-side-by-side">
             <video class="reel-video" autoplay muted loop playsinline controls>
-                <source src="animação 3d esposende.mp4" type="video/mp4">
+                <source src="animação 3d esposende.mp4" type="video/mp4">
             </video>
         </section>
     </main>
@@ -549,8 +562,8 @@
     <footer class="next-project-footer-clean">
         <a href="truztruz.html" class="next-project-link-clean">
             <span class="footer-subtitle-clean">PRÓXIMO PROJETO</span>
-            <h2 class="footer-title-clean">Coleção de Natal 2025 - Truz Truz Surpresa</h2>
-            <div class="arrow-circle-clean">
+            <h2 class="footer-title-clean" id="footerTitle">Coleção de Natal 2025 - Truz Truz Surpresa</h2>
+            <div class="arrow-circle-clean" id="arrowCircle">
                 <span class="arrow-icon-clean">→</span>
             </div>
         </a>
@@ -583,7 +596,19 @@
             }
         });
 
-        // 2. Sistema de Lightbox / Galeria em Ecrã Inteiro com Desfoque
+        // 2. Efeito hover direcionado para o título quando o rato passa na seta
+        const arrowCircle = document.getElementById('arrowCircle');
+        const footerTitle = document.getElementById('footerTitle');
+
+        arrowCircle.addEventListener('mouseenter', () => {
+            footerTitle.classList.add('hovered');
+        });
+
+        arrowCircle.addEventListener('mouseleave', () => {
+            footerTitle.classList.remove('hovered');
+        });
+
+        // 3. Sistema de Lightbox / Galeria em Ecrã Inteiro com Desfoque
         const galleryImages = document.querySelectorAll('.portfolio-img');
         const lightboxModal = document.getElementById('lightboxModal');
         const lightboxImage = document.getElementById('lightboxImage');
